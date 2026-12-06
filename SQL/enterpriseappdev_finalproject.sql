@@ -29,19 +29,42 @@ SET time_zone = "+00:00";
 
 DROP TABLE IF EXISTS `student`;
 CREATE TABLE IF NOT EXISTS `student` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `first_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `last_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `major` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+                                         `id` int NOT NULL AUTO_INCREMENT,
+                                         `first_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+    `last_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+    `major` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+    PRIMARY KEY (`id`)
+    ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `student`
 --
 
 INSERT INTO `student` (`id`, `first_name`, `last_name`, `major`) VALUES
-(1, 'Jonathan', 'Doe', 'Information Technology');
+                                                                     (1, 'Maya', 'Patel', 'Computer Science'),
+                                                                     (2, 'Liam', 'O''Connor', 'Cybersecurity'),
+                                                                     (3, 'Sofia', 'Ramirez', 'Information Technology'),
+                                                                     (4, 'Ethan', 'Nguyen', 'Software Engineering'),
+                                                                     (5, 'Ava', 'Johnson', 'Nursing'),
+                                                                     (6, 'Noah', 'Williams', 'Mechanical Engineering'),
+                                                                     (7, 'Isabella', 'Garcia', 'Business Administration'),
+                                                                     (8, 'Mason', 'Kim', 'Computer Engineering'),
+                                                                     (9, 'Olivia', 'Brown', 'Biology'),
+                                                                     (10, 'Lucas', 'Martinez', 'Information Technology'),
+                                                                     (11, 'Amelia', 'Davis', 'Data Science'),
+                                                                     (12, 'Elijah', 'Wilson', 'Electrical Engineering'),
+                                                                     (13, 'Harper', 'Anderson', 'Psychology'),
+                                                                     (14, 'James', 'Thomas', 'Criminal Justice'),
+                                                                     (15, 'Charlotte', 'Taylor', 'Graphic Design'),
+                                                                     (16, 'Benjamin', 'Moore', 'Computer Science'),
+                                                                     (17, 'Zara', 'Hussein', 'Cybersecurity'),
+                                                                     (18, 'Henry', 'Jackson', 'Civil Engineering'),
+                                                                     (19, 'Emily', 'White', 'Marketing'),
+                                                                     (20, 'Daniel', 'Harris', 'Information Technology'),
+                                                                     (21, 'Priya', 'Sharma', 'Data Science'),
+                                                                     (22, 'Samuel', 'Clark', 'Chemistry'),
+                                                                     (23, 'Grace', 'Lewis', 'Education'),
+                                                                     (24, 'Tyler', 'Walker', 'Software Engineering');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
