@@ -2,6 +2,9 @@ package com.soit.enterpriseappdev_finalproject.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name="student")
 public class Student {
@@ -20,6 +23,9 @@ public class Student {
 
     @Column(name = "major")
     private String Major;
+
+    @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)
+    private List<Course> courses = new ArrayList<>();
 
     public Student() {}
     public Student(int id, String firstName, String lastName, String Major) {
@@ -59,6 +65,52 @@ public class Student {
 
     public void setMajor(String major) {
         Major = major;
+    }
+
+    public List<Course> getCourses() {
+        return courses;
+    }
+
+    public void setCourses(List<Course> courses) {
+        this.courses = courses != null ? courses : new ArrayList<>();
+    }
+
+    public void addCourse(Course course) {
+        if (course != null) {
+            courses.add(course);
+            course.setStudent(this);
+        }
+    }
+
+    public double getGpa() {
+        if (courses == null || courses.isEmpty()) {
+            return 0.0;
+        }
+        double totalQualityPoints = 0.0;
+        int totalCredits = 0;
+        for (Course course : courses) {
+            if (course.getCreditHours() > 0) {
+                totalQualityPoints += course.getGrade() * course.getCreditHours();
+                totalCredits += course.getCreditHours();
+            }
+        }
+        if (totalCredits == 0) {
+            return 0.0;
+        }
+        return totalQualityPoints / totalCredits;
+    }
+
+    public int getTotalCreditHours() {
+        if (courses == null || courses.isEmpty()) {
+            return 0;
+        }
+        int totalCredits = 0;
+        for (Course course : courses) {
+            if (course.getCreditHours() > 0) {
+                totalCredits += course.getCreditHours();
+            }
+        }
+        return totalCredits;
     }
 
     @Override

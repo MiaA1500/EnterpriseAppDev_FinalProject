@@ -29,8 +29,18 @@
             <input type="text" th:field="*{major}"
                    class="form-control mb-4 col-4" placeholder="Major">
 
+            <div th:if="${student.id != 0}" class="mb-4 col-4">
+                <label class="form-label">Calculated GPA</label>
+                <input type="text" class="form-control" readonly
+                       th:value="${#lists.isEmpty(student.courses) ? 'N/A' : #numbers.formatDecimal(student.gpa, 1, 2)}">
+            </div>
+
             <button type="submit" class="btn btn-info col-2"
                     th:text="${student.id != 0} ? 'Update' : 'Save'">Save</button>
+
+            <a th:if="${student.id != 0}"
+               th:href="@{/course/view(studentId=${student.id})}"
+               class="btn btn-success col-2 ms-2">Manage Courses</a>
 
         </form>
 

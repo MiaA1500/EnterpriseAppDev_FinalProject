@@ -27,6 +27,7 @@ SET time_zone = "+00:00";
 -- Table structure for table `student`
 --
 
+DROP TABLE IF EXISTS `course`;
 DROP TABLE IF EXISTS `student`;
 CREATE TABLE IF NOT EXISTS `student` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -42,6 +43,25 @@ CREATE TABLE IF NOT EXISTS `student` (
 
 INSERT INTO `student` (`id`, `first_name`, `last_name`, `major`) VALUES
 (1, 'Jonathan', 'Doe', 'Information Technology');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `course`
+--
+
+CREATE TABLE IF NOT EXISTS `course` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `student_id` int NOT NULL,
+  `course_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `credit_hours` int NOT NULL,
+  `grade` double NOT NULL,
+  `year` int NOT NULL,
+  `term` enum('FALL','SPRING','SUMMER') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_course_student_id` (`student_id`),
+  CONSTRAINT `fk_course_student` FOREIGN KEY (`student_id`) REFERENCES `student` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
