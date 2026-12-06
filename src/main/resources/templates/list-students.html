@@ -7,7 +7,13 @@
     <title>Student Directory</title>
 </head>
 <body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark p-4">
+        <a class="navbar-brand" th:href="@{/student/view}">School of IT Student Directory</a>
+    </nav>
+
     <div class="container">
+      
         <div class="row mt-2">
             <h4 class="col-10">School of IT Student Directory</h4>
             <form th:action="@{/logout}" method="post" class="col-2">
@@ -19,13 +25,13 @@
 
         <!-- Add a button -->
         <a th:href="@{/student/add}"
-           class="btn btn-primary btn-sm mb-3">
+           class="btn btn-primary m-4">
             Add Student
         </a>
 
         <table class="table table-bordered">
             <thead>
-                <tr class="bg-danger">
+                <tr class="bg-dark text-light">
                     <th>First Name</th>
                     <th>Last Name</th>
                     <th>Major</th>
